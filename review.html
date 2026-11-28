@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Answer Review — Online Quiz Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="appSidebar" class="sidebar" aria-label="Student Navigation">
+            <div>
+                <div class="sidebar-header">
+                    <div class="brand-logo" aria-hidden="true">OQ</div>
+                    <div>
+                        <div class="sidebar-brand-text">Online Quiz Portal</div>
+                        <div class="sidebar-brand-sub">Student Portal</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section-label">Menu</div>
+                    <a href="student-dashboard.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">&#9635;</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <span class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">&#10003;</span>
+                        <span>Answer Review</span>
+                    </span>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <div class="avatar-circle" data-user-initials>ST</div>
+                    <div class="user-meta">
+                        <div class="user-meta-name" data-user-name>Student</div>
+                        <div class="user-meta-role" data-user-role>Student</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-block btn-sm" data-logout-btn>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                        &#9776;
+                    </button>
+                    <div class="topbar-title">Answer Review</div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-user-pill">
+                        <span class="avatar-circle" data-user-initials>ST</span>
+                        <span class="user-pill-name" data-user-name>Student</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="result-container">
+                    <!-- Not Found State -->
+                    <section id="reviewNotFoundSection" class="card hidden">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">!</div>
+                            <h2>Review Unavailable</h2>
+                            <p class="mb-3">No matching quiz attempt was found for your account.</p>
+                            <a href="student-dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+                        </div>
+                    </section>
+
+                    <!-- Review Content -->
+                    <section id="reviewContentSection">
+                        <header class="quiz-header-card">
+                            <div class="quiz-header-top">
+                                <div>
+                                    <span class="badge badge-neutral">Read-Only Answer Sheet</span>
+                                    <h1 id="revQuizTitle" class="mt-1">Quiz Answer Review</h1>
+                                    <p id="revSummaryMeta" class="text-muted"></p>
+                                </div>
+                                <div class="modal-actions">
+                                    <a id="backToResultBtn" href="result.html" class="btn btn-secondary btn-sm">
+                                        Back to Result
+                                    </a>
+                                    <a href="student-dashboard.html" class="btn btn-primary btn-sm">
+                                        Back to Dashboard
+                                    </a>
+                                </div>
+                            </div>
+                        </header>
+
+                        <div id="reviewQuestionsContainer"></div>
+
+                        <div class="quiz-submit-bar">
+                            <p class="text-muted">Submitted answers are locked and cannot be modified.</p>
+                            <a href="student-dashboard.html" class="btn btn-primary">
+                                Return to Dashboard
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/result.js"></script>
+</body>
+</html>

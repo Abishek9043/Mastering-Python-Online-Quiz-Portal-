@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard — Online Quiz Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="appSidebar" class="sidebar" aria-label="Teacher Navigation">
+            <div>
+                <div class="sidebar-header">
+                    <div class="brand-logo" aria-hidden="true">OQ</div>
+                    <div>
+                        <div class="sidebar-brand-text">Online Quiz Portal</div>
+                        <div class="sidebar-brand-sub">Faculty Portal</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section-label">Menu</div>
+                    <a href="teacher-dashboard.html" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">&#9635;</span>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#quizOverviewSection" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">&#9733;</span>
+                        <span>Quiz Performance</span>
+                    </a>
+                    <a href="#studentResultsSection" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">&#9776;</span>
+                        <span>Student Results</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <div class="avatar-circle avatar-teacher" data-user-initials>MI</div>
+                    <div class="user-meta">
+                        <div class="user-meta-name" data-user-name>Teacher</div>
+                        <div class="user-meta-role" data-user-role>Faculty</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-block btn-sm" data-logout-btn>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                        &#9776;
+                    </button>
+                    <div class="topbar-title">Teacher Dashboard</div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-user-pill">
+                        <span class="avatar-circle avatar-teacher" data-user-initials>MI</span>
+                        <span class="user-pill-name" data-user-name>Teacher</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- Welcome Banner -->
+                <section class="welcome-banner teacher-banner" aria-label="Faculty Welcome Banner">
+                    <div>
+                        <h1>Welcome, <span id="welcomeTeacherName">Faculty</span></h1>
+                        <p>Monitor student quiz submissions, review grade distributions, and analyze assessment outcomes.</p>
+                    </div>
+                    <span class="badge badge-accent">Faculty Read-Only Monitor</span>
+                </section>
+
+                <!-- Statistics Cards -->
+                <section class="stats-grid" aria-label="Class Statistics">
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Total Students</div>
+                            <div class="stat-value" id="statTotalStudents">0</div>
+                            <div class="stat-sub">Enrolled learners</div>
+                        </div>
+                        <div class="stat-icon stat-icon-blue" aria-hidden="true">&#9786;</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Total Quizzes</div>
+                            <div class="stat-value" id="statTotalQuizzes">0</div>
+                            <div class="stat-sub">Active assessments</div>
+                        </div>
+                        <div class="stat-icon stat-icon-violet" aria-hidden="true">&#9998;</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Total Quiz Attempts</div>
+                            <div class="stat-value" id="statTotalAttempts">0</div>
+                            <div class="stat-sub">Recorded submissions</div>
+                        </div>
+                        <div class="stat-icon stat-icon-green" aria-hidden="true">&#10003;</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Average Performance</div>
+                            <div class="stat-value" id="statAveragePerformance">0%</div>
+                            <div class="stat-sub">Mean percentage score</div>
+                        </div>
+                        <div class="stat-icon stat-icon-amber" aria-hidden="true">%</div>
+                    </article>
+                </section>
+
+                <!-- Per-Quiz Performance Section -->
+                <section id="quizOverviewSection" class="section-block" aria-labelledby="quizOverviewHeading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="quizOverviewHeading" class="section-title">Quiz Performance Overview</h2>
+                            <p class="section-subtitle">Summary of attempts, average scores, and top marks across each assessment.</p>
+                        </div>
+                    </div>
+
+                    <div id="quizPerformanceGrid" class="quiz-perf-grid"></div>
+                </section>
+
+                <!-- Student Performance Table Section -->
+                <section id="studentResultsSection" class="section-block" aria-labelledby="studentResultsHeading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="studentResultsHeading" class="section-title">Student Performance Records</h2>
+                            <p class="section-subtitle">Search by student name or filter results by quiz title.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-toolbar">
+                            <div class="filter-controls">
+                                <label for="studentSearchInput" class="sr-only">Search students by name</label>
+                                <input
+                                    type="search"
+                                    id="studentSearchInput"
+                                    class="form-input search-input"
+                                    placeholder="Search students by name or ID..."
+                                >
+
+                                <label for="quizFilterSelect" class="sr-only">Filter results by quiz</label>
+                                <select id="quizFilterSelect" class="form-select filter-select">
+                                    <option value="all">All Quizzes</option>
+                                </select>
+
+                                <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-sm">
+                                    Reset Filters
+                                </button>
+                            </div>
+
+                            <span id="filteredCountLabel" class="text-muted">Showing 0 records</span>
+                        </div>
+
+                        <div id="teacherTableWrapper" class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Student ID</th>
+                                        <th>Quiz Name</th>
+                                        <th>Score</th>
+                                        <th>Maximum Marks</th>
+                                        <th>Percentage</th>
+                                        <th>Grade</th>
+                                        <th>Attempt Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacherResultsBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="teacherEmptyState" class="empty-state hidden">
+                            <div class="empty-state-icon" aria-hidden="true">&#9906;</div>
+                            <h3>No Student Results Found</h3>
+                            <p>No quiz records match your current search or quiz filter. Try clearing the filters to view all submissions.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/teacher.js"></script>
+</body>
+</html>

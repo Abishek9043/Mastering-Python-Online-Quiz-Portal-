@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result — Online Quiz Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="appSidebar" class="sidebar" aria-label="Student Navigation">
+            <div>
+                <div class="sidebar-header">
+                    <div class="brand-logo" aria-hidden="true">OQ</div>
+                    <div>
+                        <div class="sidebar-brand-text">Online Quiz Portal</div>
+                        <div class="sidebar-brand-sub">Student Portal</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section-label">Menu</div>
+                    <a href="student-dashboard.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">&#9635;</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <span class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">&#9733;</span>
+                        <span>Quiz Result</span>
+                    </span>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <div class="avatar-circle" data-user-initials>ST</div>
+                    <div class="user-meta">
+                        <div class="user-meta-name" data-user-name>Student</div>
+                        <div class="user-meta-role" data-user-role>Student</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-block btn-sm" data-logout-btn>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                        &#9776;
+                    </button>
+                    <div class="topbar-title">Assessment Result</div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-user-pill">
+                        <span class="avatar-circle" data-user-initials>ST</span>
+                        <span class="user-pill-name" data-user-name>Student</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="result-container">
+                    <!-- Not Found State -->
+                    <section id="resultNotFoundSection" class="card hidden">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">!</div>
+                            <h2>Result Not Found</h2>
+                            <p class="mb-3">No matching quiz attempt was found for your account.</p>
+                            <a href="student-dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+                        </div>
+                    </section>
+
+                    <!-- Result Summary Card -->
+                    <section id="resultContentSection" class="result-summary-card" aria-label="Quiz Result Summary">
+                        <div class="result-banner">
+                            <div>
+                                <span class="badge badge-primary mb-1">Official Assessment Scorecard</span>
+                                <h1 id="resQuizTitle" class="mt-1">Quiz Title</h1>
+                                <p id="resPerformanceMsg">Performance summary message</p>
+                            </div>
+                            <div class="grade-box">
+                                <div class="grade-box-label">Final Grade</div>
+                                <div id="resGradeBoxValue" class="grade-box-value">-</div>
+                            </div>
+                        </div>
+
+                        <div class="result-details-body">
+                            <div class="result-meta-grid">
+                                <div class="result-meta-item">
+                                    <span>Student Name</span>
+                                    <strong id="resStudentName">-</strong>
+                                </div>
+                                <div class="result-meta-item">
+                                    <span>Submitted Date &amp; Time</span>
+                                    <strong id="resSubmittedAt">-</strong>
+                                </div>
+                                <div class="result-meta-item">
+                                    <span>Pass / Fail Status</span>
+                                    <div>
+                                        <span id="resStatusBadge" class="badge badge-neutral">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-metrics-grid">
+                                <div class="metric-box">
+                                    <div class="metric-box-label">Total Questions</div>
+                                    <div id="resTotalQuestions" class="metric-box-value">0</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-box-label">Correct Answers (+4)</div>
+                                    <div id="resCorrectAnswers" class="metric-box-value">0</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-box-label">Wrong Answers (-1)</div>
+                                    <div id="resWrongAnswers" class="metric-box-value">0</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-box-label">Total Score / Max Marks</div>
+                                    <div id="resScoreSummary" class="metric-box-value">0 / 20</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-box-label">Percentage</div>
+                                    <div id="resPercentage" class="metric-box-value">0%</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-box-label">Grade Awarded</div>
+                                    <div>
+                                        <span id="resGradePill" class="badge badge-neutral">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-actions">
+                                <a href="student-dashboard.html" class="btn btn-secondary">
+                                    Back to Dashboard
+                                </a>
+                                <a id="reviewAnswersBtn" href="review.html" class="btn btn-primary">
+                                    Review Answers
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/result.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attempt Quiz — Online Quiz Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="appSidebar" class="sidebar" aria-label="Student Navigation">
+            <div>
+                <div class="sidebar-header">
+                    <div class="brand-logo" aria-hidden="true">OQ</div>
+                    <div>
+                        <div class="sidebar-brand-text">Online Quiz Portal</div>
+                        <div class="sidebar-brand-sub">Student Portal</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section-label">Menu</div>
+                    <a href="student-dashboard.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">&#9635;</span>
+                        <span>Back to Dashboard</span>
+                    </a>
+                    <span class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">&#9998;</span>
+                        <span>Active Quiz</span>
+                    </span>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <div class="avatar-circle" data-user-initials>ST</div>
+                    <div class="user-meta">
+                        <div class="user-meta-name" data-user-name>Student</div>
+                        <div class="user-meta-role" data-user-role>Student</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-block btn-sm" data-logout-btn>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                        &#9776;
+                    </button>
+                    <div class="topbar-title">Quiz Assessment</div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-user-pill">
+                        <span class="avatar-circle" data-user-initials>ST</span>
+                        <span class="user-pill-name" data-user-name>Student</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="quiz-container">
+                    <!-- Blocked / Already Attempted / Invalid Quiz State -->
+                    <section id="quizBlockedSection" class="card hidden" aria-live="polite">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">!</div>
+                            <h2 id="blockedStateTitle" class="mb-1">Quiz Unavailable</h2>
+                            <p id="blockedStateMessage" class="mb-3"></p>
+                            <div class="modal-actions actions-center">
+                                <a id="viewExistingResultBtn" href="result.html" class="btn btn-primary hidden">
+                                    View Result
+                                </a>
+                                <a href="student-dashboard.html" class="btn btn-secondary">
+                                    Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Active Quiz Section -->
+                    <section id="quizActiveSection">
+                        <header class="quiz-header-card">
+                            <div class="quiz-header-top">
+                                <div>
+                                    <span id="quizCategoryBadge" class="quiz-tag mb-1">Assessment</span>
+                                    <h1 id="quizTitle" class="mt-1">Loading Quiz...</h1>
+                                    <p id="quizDescription" class="text-muted"></p>
+                                </div>
+                                <a href="student-dashboard.html" class="btn btn-secondary btn-sm">
+                                    Exit to Dashboard
+                                </a>
+                            </div>
+
+                            <div class="quiz-rules-strip">
+                                <span id="quizQuestionCountPill" class="rule-pill">5 Questions</span>
+                                <span id="quizMaxMarksPill" class="rule-pill">Max Marks: 20</span>
+                                <span class="rule-pill">Correct: +4 Marks</span>
+                                <span class="rule-pill">Wrong: -1 Mark</span>
+                                <span class="rule-pill">All questions mandatory</span>
+                            </div>
+
+                            <div class="progress-header">
+                                <span id="quizProgressText">Answered: 0 of 5</span>
+                                <span id="quizProgressPercent">0%</span>
+                            </div>
+                            <div class="progress-track" aria-hidden="true">
+                                <div id="quizProgressFill" class="progress-fill"></div>
+                            </div>
+                        </header>
+
+                        <div id="quizValidationAlert" class="alert alert-error hidden" role="alert">
+                            <span class="alert-icon" aria-hidden="true">!</span>
+                            <span id="quizValidationText"></span>
+                        </div>
+
+                        <form id="quizForm" novalidate>
+                            <div id="questionsContainer"></div>
+
+                            <div class="quiz-submit-bar">
+                                <p class="text-muted">
+                                    Review your choices carefully. All 5 questions must be answered before submission.
+                                </p>
+                                <button type="submit" id="submitQuizBtn" class="btn btn-primary btn-lg">
+                                    Submit Quiz
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Submission Confirmation Modal -->
+    <div id="confirmSubmitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-card">
+            <h2 id="confirmModalTitle" class="modal-title">Confirm Final Submission</h2>
+            <p id="confirmModalSummary" class="modal-body"></p>
+            <div class="modal-actions">
+                <button type="button" id="cancelSubmitBtn" class="btn btn-secondary">
+                    Cancel
+                </button>
+                <button type="button" id="confirmSubmitBtn" class="btn btn-primary">
+                    Confirm &amp; Submit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — Online Quiz Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="appSidebar" class="sidebar" aria-label="Student Navigation">
+            <div>
+                <div class="sidebar-header">
+                    <div class="brand-logo" aria-hidden="true">OQ</div>
+                    <div>
+                        <div class="sidebar-brand-text">Online Quiz Portal</div>
+                        <div class="sidebar-brand-sub">Student Portal</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section-label">Menu</div>
+                    <a href="student-dashboard.html" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">&#9635;</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#availableQuizzesSection" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">&#9998;</span>
+                        <span>Available Quizzes</span>
+                    </a>
+                    <a href="#quizHistorySection" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">&#9776;</span>
+                        <span>Quiz History</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <div class="avatar-circle" data-user-initials>ST</div>
+                    <div class="user-meta">
+                        <div class="user-meta-name" data-user-name>Student</div>
+                        <div class="user-meta-role" data-user-role>Student</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-block btn-sm" data-logout-btn>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                        &#9776;
+                    </button>
+                    <div class="topbar-title">Student Dashboard</div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-user-pill">
+                        <span class="avatar-circle" data-user-initials>ST</span>
+                        <span class="user-pill-name" data-user-name>Student</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- Welcome Banner -->
+                <section class="welcome-banner" aria-label="Welcome Banner">
+                    <div>
+                        <h1>Welcome back, <span id="welcomeStudentName">Student</span></h1>
+                        <p>Select an available quiz below to begin your assessment. Scoring: +4 for correct, -1 for wrong.</p>
+                    </div>
+                    <span class="badge badge-primary">Academic Session 2026</span>
+                </section>
+
+                <!-- Statistics Cards -->
+                <section class="stats-grid" aria-label="Student Statistics">
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Total Available Quizzes</div>
+                            <div class="stat-value" id="statTotalQuizzes">0</div>
+                            <div class="stat-sub">Published assessments</div>
+                        </div>
+                        <div class="stat-icon stat-icon-blue" aria-hidden="true">&#9733;</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Quizzes Attempted</div>
+                            <div class="stat-value" id="statAttemptedQuizzes">0</div>
+                            <div class="stat-sub">Completed submissions</div>
+                        </div>
+                        <div class="stat-icon stat-icon-green" aria-hidden="true">&#10003;</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Quizzes Remaining</div>
+                            <div class="stat-value" id="statRemainingQuizzes">0</div>
+                            <div class="stat-sub">Pending attempts</div>
+                        </div>
+                        <div class="stat-icon stat-icon-amber" aria-hidden="true">&#9716;</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div>
+                            <div class="stat-label">Average Percentage</div>
+                            <div class="stat-value" id="statAveragePercentage">0%</div>
+                            <div class="stat-sub">Across attempted quizzes</div>
+                        </div>
+                        <div class="stat-icon stat-icon-violet" aria-hidden="true">%</div>
+                    </article>
+                </section>
+
+                <!-- Available Quizzes Section -->
+                <section id="availableQuizzesSection" class="section-block" aria-labelledby="availableQuizzesHeading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="availableQuizzesHeading" class="section-title">Available Quizzes</h2>
+                            <p class="section-subtitle">Each quiz contains 5 multiple-choice questions (Maximum Marks: 20).</p>
+                        </div>
+                    </div>
+
+                    <div id="quizCardsGrid" class="quiz-grid"></div>
+                </section>
+
+                <!-- Student Quiz History Section -->
+                <section id="quizHistorySection" class="section-block" aria-labelledby="quizHistoryHeading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="quizHistoryHeading" class="section-title">Quiz History</h2>
+                            <p class="section-subtitle">Your completed quiz attempts, scores, grades, and result links.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div id="quizHistoryTableWrapper" class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Quiz Name</th>
+                                        <th>Date Attempted</th>
+                                        <th>Score</th>
+                                        <th>Maximum Marks</th>
+                                        <th>Percentage</th>
+                                        <th>Grade</th>
+                                        <th>Status</th>
+                                        <th>View Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="quizHistoryBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="quizHistoryEmpty" class="empty-state hidden">
+                            <div class="empty-state-icon" aria-hidden="true">&#9998;</div>
+                            <h3>No Quiz Attempts Yet</h3>
+                            <p>You have not attempted any quizzes yet. Click "Start Quiz" on any available assessment above to get started.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
